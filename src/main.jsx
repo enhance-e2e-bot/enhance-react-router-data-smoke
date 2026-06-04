@@ -7,8 +7,6 @@ import {
   Outlet,
   RouterProvider,
   createBrowserRouter,
-  defer,
-  redirect,
   useActionData,
   useLoaderData,
   useLocation,
@@ -52,9 +50,9 @@ async function reportLoader({ params }) {
 }
 
 async function slowLoader() {
-  return defer({
+  return {
     slow: fetchJson("/api/slow"),
-  });
+  };
 }
 
 async function submitAction() {
