@@ -91,7 +91,8 @@ function RootLayout() {
   const safeRouteText = useMemo(() => {
     const params = new URLSearchParams(location.search);
     const codeStatus = params.has("code") ? "credential params present but masked" : "ordinary route";
-    return `${location.pathname}${location.hash} · ${codeStatus}`;
+    const hashText = location.hash.includes("=") ? "#credentials=masked" : location.hash;
+    return `${location.pathname}${hashText} · ${codeStatus}`;
   }, [location]);
 
   return (
