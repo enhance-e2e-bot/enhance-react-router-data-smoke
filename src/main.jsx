@@ -18,7 +18,7 @@ import {
 import { copy } from "./copy.js";
 import "./style.css";
 
-const BACKEND_URL = "http://localhost:8105";
+const BACKEND_URL = "http://localhost:8115";
 
 async function fetchJson(path, init) {
   const response = await fetch(`${BACKEND_URL}${path}`, {
@@ -72,13 +72,13 @@ function RootLayout() {
   const [workerText, setWorkerText] = useState("worker waiting");
 
   useEffect(() => {
-    const socket = new WebSocket("ws://localhost:8105/socket");
+    const socket = new WebSocket("ws://localhost:8115/socket");
     socket.addEventListener("message", (event) => setSocketText(event.data));
     return () => socket.close();
   }, []);
 
   useEffect(() => {
-    const source = new EventSource("http://localhost:8105/events");
+    const source = new EventSource("http://localhost:8115/events");
     source.addEventListener("route", (event) => setEventText(event.data));
     return () => source.close();
   }, []);
@@ -113,7 +113,7 @@ function RootLayout() {
           <Link id="slow-link" to="/slow?locale=fr-CA#deep-target">
             Slow route
           </Link>
-          <a id="oauth-link" href="http://localhost:8105/oauth/start">
+          <a id="oauth-link" href="http://localhost:8115/oauth/start">
             Backend OAuth
           </a>
         </nav>

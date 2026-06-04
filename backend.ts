@@ -1,6 +1,6 @@
-const BACKEND_PORT = 8105;
+const BACKEND_PORT = 8115;
 const FRONTEND_ORIGIN = "http://localhost:4195";
-const SECRET = "backend-secret-react-router-data-8105";
+const SECRET = "backend-secret-react-router-data-8115";
 
 let accountCount = 0;
 let reportCount = 0;
@@ -100,10 +100,10 @@ Bun.serve({
 
     if (url.pathname === "/oauth/start") {
       const callback = new URL("http://localhost:4195/auth/callback");
-      callback.searchParams.set("code", "router-secret-code-8105");
-      callback.searchParams.set("session_token", "router-session-token-8105");
+      callback.searchParams.set("code", "router-secret-code-8115");
+      callback.searchParams.set("session_token", "router-session-token-8115");
       callback.searchParams.set("state", "router-state-ok");
-      callback.hash = "access_token=router-access-token-8105&safe=kept";
+      callback.hash = "access_token=router-access-token-8115&safe=kept";
       return Response.redirect(callback.toString(), 302);
     }
 
