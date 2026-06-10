@@ -1,8 +1,8 @@
 export const copy = {
-  main: "react router data initial copy",
-  action: "React Router action initial label",
-  report: "Nested report initial label",
-  slow: "Slow data route initial label",
-  worker: "worker route label initial",
-  form: "Submit backend form",
+  main: "react router data HMR copy after data-route smoke",
+  action: "React Router action label after HMR smoke",
+  report: "Nested report label after HMR smoke",
+  slow: "Slow data route label after HMR smoke",
+  worker: "worker route label after HMR smoke",
+  form: "Submit backend form after HMR",
 };
